@@ -737,6 +737,79 @@ h2 { font-family:"Playfair Display",serif; font-size:21px; margin:0; }
     padding: 16px;
   }
 }
+/* ===== FLUENT ERA - LISTENING LOUNGE ===== */
+
+#page-listening .learning-header {
+  margin-bottom: 28px;
+}
+
+#page-listening .vocab-stats {
+  margin-bottom: 35px;
+}
+
+#listening-lessons {
+  margin: 18px 0 35px;
+}
+
+.listening-player-card {
+  background: var(--surface-soft);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 28px 18px;
+  margin: 22px 0;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.listening-icon {
+  font-size: 42px;
+}
+
+#listening-status {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+#listening-player button {
+  margin: 4px;
+}
+
+#listening-play:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}
+
+.listening-transcript {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 18px;
+  margin-top: 20px;
+  line-height: 1.9;
+  color: var(--text);
+  font-size: 14px;
+}
+
+#listening-feedback {
+  min-height: 24px;
+  color: var(--pink-dark);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+#listening-options {
+  margin: 18px 0;
+}
+
+@media (max-width: 600px) {
+  .listening-player-card {
+    padding: 22px 14px;
+  }
+}
+
 
 
 
