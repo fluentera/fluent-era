@@ -1299,6 +1299,230 @@ showPronunciationWord(0);
 renderPronunciationWords();
 updatePronunciationStats();
 showPronunciationQuestion();
+/* ===== FLUENT ERA - MY PROGRESS ===== */
+
+// Read saved data safely
+function getProgressData(key, fallback) {
+  try {
+    const saved = localStorage.getItem(key);
+    return saved ? JSON.parse(saved) : fallback;
+  } catch (error) {
+    return fallback;
+  }
+}
+
+// Weekly activity storage
+let weeklyActivity = getProgressData(
+  "fluentEraWeeklyActivity",
+  {}
+);
+
+// Track daily minutes added from the homepage
+let progressLastMinutes = Number(
+  localStorage.getItem("fluentEraProgressLastMinutes") || 0
+);
+
+if (!localStorage.getItem("fluentEraProgressLastMinutes")) {
+  progressLastMinutes = Number(
+    localStorage.getItem("fluentEraMinutes") || 0
+  );
+
+  localStorage.setItem(
+    "fluentEraProgressLastMinutes",
+    String(progressLastMinutes)
+  );
+}
+
+function getProgressDateKey(date) {
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, "0");
+  const day = String(date.getDate()).padStart(2, "0");
+
+  return `${year}-${month}-${day}`;
+}
+
+function updateWeeklyActivity() {
+  const currentMinutes = Number(
+    localStorage.getItem("fluentEraMinutes") || 0
+  );
+
+  const addedMinutes = Math.max(
+    0,
+    currentMinutes - progressLastMinutes
+  );
+
+  if (addedMinutes > 0) {
+    const todayKey = getProgressDateKey(new Date());
+
+    weeklyActivity[todayKey] =
+      Number(weeklyActivity[todayKey] || 0) + addedMinutes;
+
+    localStorage.setItem(
+      "fluentEraWeeklyActivity",
+      JSON.stringify(weeklyActivity)
+    );
+  }
+
+  progressLastMinutes = currentMinutes;
+
+  localStorage.setItem(
+    "fluentEraProgressLastMinutes",
+    String(progressLastMinutes)
+  );
+}
+
+function renderWeeklyProgress() {
+  const container = document.getElementById("progress-week");
+
+  if (!container) return;
+
+  container.innerHTML = "";
+
+  const today = new Date();
+  const dayNames = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+
+  // Display the current week, starting on Monday
+  const monday = new Date(today);
+  const dayOffset = (today.getDay() + 6) % 7;
+
+  monday.setDate(today.getDate() - dayOffset);
+
+  const weekData = [];
+
+  for (let i = 0; i < 7; i++) {
+    const date = new Date(monday);
+    date.setDate(monday.getDate() + i);
+
+    const key = getProgressDateKey(date);
+
+    weekData.push({
+      day: dayNames[date.getDay()],
+      minutes: Number(weeklyActivity[key] || 0),
+      isToday: key === getProgressDateKey(today)
+    });
+  }
+
+  const maxMinutes = Math.max(
+    20,
+    ...weekData.map(day => day.minutes)
+  );
+
+  weekData.forEach(day => {
+    const item = document.createElement("div");
+    item.className = "progress-day";
+
+    const label = document.createElement("span");
+    label.textContent = day.day;
+
+    const bar = document.createElement("div");
+    bar.className = "progress-day-bar";
+
+    const fill = document.createElement("div");
+    fill.className = "progress-day-fill";
+
+    fill.style.height =
+      Math.max(4, (day.minutes / maxMinutes) * 100) + "%";
+
+    if (day.isToday) {
+      label.style.color = "var(--pink-dark)";
+      label.style.fontWeight = "700";
+    }
+
+    const minutes = document.createElement("small");
+    minutes.textContent = day.minutes + " min";
+
+    bar.appendChild(fill);
+    item.append(label, bar, minutes);
+    container.appendChild(item);
+  });
+}
+
+function refreshMyProgressDashboard() {
+  updateWeeklyActivity();
+
+  const streak = Number(
+    localStorage.getItem("fluentEraStreak") || 0
+  );
+
+  const studyMinutes = Number(
+    localStorage.getItem("fluentEraMinutes") || 0
+  );
+
+  const learnedWords = getProgressData(
+    "fluentEraLearned",
+    []
+  );
+
+  const pronunciationWords = getProgressData(
+    "fluentEraPronunciationPracticed",
+    []
+  );
+
+  const grammarLessons = getProgressData(
+    "fluentEraGrammarCompleted",
+    []
+  );
+
+  const listeningLessons = getProgressData(
+    "fluentEraListeningCompleted",
+    []
+  );
+
+  const writingEntries = getProgressData(
+    "fluentEraWritingSaved",
+    []
+  );
+
+  const totalWords =
+    learnedWords.length + pronunciationWords.length;
+
+  const totalLessons =
+    grammarLessons.length + listeningLessons.length;
+
+  document.getElementById("progress-streak").textContent =
+    streak;
+
+  document.getElementById("progress-minutes").textContent =
+    studyMinutes;
+
+  document.getElementById("progress-words").textContent =
+    totalWords;
+
+  document.getElementById("progress-lessons").textContent =
+    totalLessons;
+
+  document.getElementById("progress-vocabulary").textContent =
+    learnedWords.length + " words";
+
+  document.getElementById("progress-grammar").textContent =
+    grammarLessons.length + " lessons";
+
+  document.getElementById("progress-listening").textContent =
+    listeningLessons.length + " lessons";
+
+  document.getElementById("progress-writing").textContent =
+    writingEntries.length + " texts";
+
+  document.getElementById("progress-pronunciation").textContent =
+    pronunciationWords.length + " words";
+
+  renderWeeklyProgress();
+}
+
+// Refresh whenever the user opens My Progress
+document.querySelectorAll('[data-page="progress"]').forEach(button => {
+  button.addEventListener("click", refreshMyProgressDashboard);
+});
+
+// Track minutes added from the homepage
+document.getElementById("add-minute").addEventListener("click", () => {
+  updateWeeklyActivity();
+  renderWeeklyProgress();
+});
+
+// Initial display
+refreshMyProgressDashboard();
+
 
 
 
