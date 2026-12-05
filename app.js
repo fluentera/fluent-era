@@ -33,7 +33,9 @@ document.getElementById("today-label").textContent = today.toLocaleDateString("e
 }).toUpperCase();
 
 let minutes = Number(localStorage.getItem("fluentEraMinutes") || 0);
-const goal = 20;
+let goal = Number(
+  localStorage.getItem("fluentEraDailyGoal") || 20
+);
 const minutesDone = document.getElementById("minutes-done");
 const ring = document.querySelector(".progress-ring");
 
@@ -1522,6 +1524,147 @@ document.getElementById("add-minute").addEventListener("click", () => {
 
 // Initial display
 refreshMyProgressDashboard();
+/* ===== FLUENT ERA - SETTINGS ===== */
+
+// Theme preferences
+const lightThemeButton =
+  document.getElementById("light-theme-button");
+
+const darkThemeButton =
+  document.getElementById("dark-theme-button");
+
+function applyFluentEraTheme(theme) {
+  document.body.classList.toggle("dark", theme === "dark");
+
+  localStorage.setItem("fluentEraTheme", theme);
+
+  const themeToggle = document.getElementById("theme-toggle");
+
+  if (themeToggle) {
+    themeToggle.textContent = theme === "dark" ? "☀" : "☾";
+  }
+}
+
+lightThemeButton.addEventListener("click", () => {
+  applyFluentEraTheme("light");
+});
+
+darkThemeButton.addEventListener("click", () => {
+  applyFluentEraTheme("dark");
+});
+
+
+// Daily study goal
+const dailyGoalSelect =
+  document.getElementById("settings-daily-goal");
+
+const goalFeedback =
+  document.getElementById("settings-goal-feedback");
+
+dailyGoalSelect.value = String(goal);
+
+dailyGoalSelect.addEventListener("change", () => {
+  goal = Number(dailyGoalSelect.value);
+
+  localStorage.setItem(
+    "fluentEraDailyGoal",
+    String(goal)
+  );
+
+  updateProgress();
+
+  goalFeedback.textContent =
+    "Your daily goal has been updated! ♡";
+
+  refreshMyProgressDashboard();
+});
+
+
+// English level
+const levelSelect =
+  document.getElementById("settings-level");
+
+const savedLevel =
+  localStorage.getItem("fluentEraLevel") || "B1";
+
+levelSelect.value = savedLevel;
+
+levelSelect.addEventListener("change", () => {
+  localStorage.setItem(
+    "fluentEraLevel",
+    levelSelect.value
+  );
+
+  document.getElementById("settings-level-feedback").textContent =
+    "Your English level has been saved! 🎀";
+
+  const progressLevel = document.querySelector(
+    "#page-progress .progress-level strong"
+  );
+
+  if (progressLevel) {
+    const levelNames = {
+      A1: "Beginner",
+      A2: "Elementary",
+      B1: "Intermediate",
+      B2: "Upper Intermediate",
+      C1: "Advanced",
+      C2: "Proficiency"
+    };
+
+    progressLevel.textContent =
+      levelSelect.value + " — " + levelNames[levelSelect.value];
+  }
+});
+
+
+// Reset learning progress
+document.getElementById("settings-reset-progress")
+  .addEventListener("click", () => {
+
+    const confirmed = window.confirm(
+      "Are you sure you want to reset your learning progress? This action cannot be undone."
+    );
+
+    if (!confirmed) return;
+
+    const keysToPreserve = [
+      "fluentEraTheme",
+      "fluentEraDailyGoal",
+      "fluentEraLevel"
+    ];
+
+    const keysToDelete = [];
+
+    for (let i = 0; i < localStorage.length; i++) {
+      const key = localStorage.key(i);
+
+      if (
+        key &&
+        key.startsWith("fluentEra") &&
+        !keysToPreserve.includes(key)
+      ) {
+        keysToDelete.push(key);
+      }
+    }
+
+    keysToDelete.forEach(key => {
+      localStorage.removeItem(key);
+    });
+
+    window.location.reload();
+  });
+
+
+// Initialise saved preferences
+applyFluentEraTheme(
+  localStorage.getItem("fluentEraTheme") || "light"
+);
+
+levelSelect.value =
+  localStorage.getItem("fluentEraLevel") || "B1";
+
+
 
 
 
