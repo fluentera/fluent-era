@@ -987,6 +987,319 @@ document.getElementById("writing-save").addEventListener("click", () => {
 renderWritingSaved();
 updateWritingStats();
 updateWritingCounter();
+/* ===== FLUENT ERA - PRONUNCIATION LAB ===== */
+
+const pronunciationWords = [
+  {
+    word: "Beautiful",
+    phonetic: "/ˈbjuːtɪfəl/",
+    meaning: "Having beauty; pleasing to the senses.",
+    category: "DAILY LIFE"
+  },
+  {
+    word: "Thoughtful",
+    phonetic: "/ˈθɔːtfəl/",
+    meaning: "Showing care and consideration for others.",
+    category: "PERSONALITY"
+  },
+  {
+    word: "Confident",
+    phonetic: "/ˈkɒnfɪdənt/",
+    meaning: "Feeling sure about yourself and your abilities.",
+    category: "PERSONALITY"
+  },
+  {
+    word: "Environment",
+    phonetic: "/ɪnˈvaɪrənmənt/",
+    meaning: "The natural world around us.",
+    category: "UNIVERSITY"
+  },
+  {
+    word: "Comfortable",
+    phonetic: "/ˈkʌmftəbəl/",
+    meaning: "Feeling relaxed and at ease.",
+    category: "DAILY LIFE"
+  },
+  {
+    word: "Opportunity",
+    phonetic: "/ˌɒpəˈtjuːnəti/",
+    meaning: "A chance to do something.",
+    category: "UNIVERSITY"
+  },
+  {
+    word: "Grateful",
+    phonetic: "/ˈɡreɪtfəl/",
+    meaning: "Feeling thankful for something.",
+    category: "EMOTIONS"
+  },
+  {
+    word: "Achievement",
+    phonetic: "/əˈtʃiːvmənt/",
+    meaning: "Something successfully completed.",
+    category: "UNIVERSITY"
+  }
+];
+
+let pronunciationPracticed = JSON.parse(
+  localStorage.getItem("fluentEraPronunciationPracticed") || "[]"
+);
+
+let pronunciationCorrect = 0;
+let pronunciationAttempts = 0;
+let currentPronunciationIndex = 0;
+let pronunciationAnswered = false;
+
+const pronunciationContainer =
+  document.getElementById("pronunciation-word-list");
+
+function updatePronunciationStats() {
+  document.getElementById("pronunciation-total").textContent =
+    pronunciationWords.length;
+
+  document.getElementById("pronunciation-practiced").textContent =
+    pronunciationPracticed.length;
+
+  const percentage = pronunciationAttempts === 0
+    ? 0
+    : Math.round(
+        pronunciationCorrect / pronunciationAttempts * 100
+      );
+
+  document.getElementById("pronunciation-score").textContent =
+    percentage + "%";
+}
+
+function speakPronunciation(word) {
+  if (!("speechSynthesis" in window)) {
+    document.getElementById("pronunciation-feedback").textContent =
+      "Audio is not supported by this browser.";
+    return;
+  }
+
+  window.speechSynthesis.cancel();
+
+  const speech = new SpeechSynthesisUtterance(word);
+  speech.lang = "en-US";
+  speech.rate = 0.82;
+
+  window.speechSynthesis.speak(speech);
+}
+
+function showPronunciationWord(index) {
+  currentPronunciationIndex = index;
+
+  const item = pronunciationWords[index];
+
+  document.getElementById("pronunciation-word").textContent =
+    item.word;
+
+  document.getElementById("pronunciation-phonetic").textContent =
+    item.phonetic;
+
+  document.getElementById("pronunciation-meaning").textContent =
+    item.meaning;
+
+  document.getElementById("pronunciation-feedback").textContent = "";
+}
+
+function renderPronunciationWords() {
+  pronunciationContainer.innerHTML = "";
+
+  pronunciationWords.forEach((item, index) => {
+    const card = document.createElement("article");
+    card.className = "grammar-lesson-card";
+
+    const category = document.createElement("span");
+    category.className = "lesson-tag";
+    category.textContent = item.category;
+
+    const title = document.createElement("h3");
+    title.textContent = item.word;
+
+    const phonetic = document.createElement("p");
+    phonetic.textContent = item.phonetic;
+
+    const button = document.createElement("button");
+    button.className = "secondary-button";
+    button.textContent = "Listen 🔊";
+
+    button.addEventListener("click", () => {
+      showPronunciationWord(index);
+      speakPronunciation(item.word);
+    });
+
+    card.append(category, title, phonetic, button);
+    pronunciationContainer.appendChild(card);
+  });
+}
+
+document.getElementById("pronunciation-listen").addEventListener(
+  "click",
+  () => {
+    const item = pronunciationWords[currentPronunciationIndex];
+
+    speakPronunciation(item.word);
+
+    document.getElementById("pronunciation-feedback").textContent =
+      "Listen carefully to the word ♡";
+  }
+);
+
+document.getElementById("pronunciation-practice").addEventListener(
+  "click",
+  () => {
+    const item = pronunciationWords[currentPronunciationIndex];
+
+    const feedback =
+      document.getElementById("pronunciation-feedback");
+
+    const SpeechRecognition =
+      window.SpeechRecognition ||
+      window.webkitSpeechRecognition;
+
+    if (!SpeechRecognition) {
+      feedback.textContent =
+        "Voice recognition is not available in this browser. Listen and repeat aloud instead ♡";
+      return;
+    }
+
+    const recognition = new SpeechRecognition();
+    recognition.lang = "en-US";
+    recognition.interimResults = false;
+    recognition.maxAlternatives = 1;
+
+    feedback.textContent = "Listening... Speak now! 🎙️";
+
+    recognition.onresult = event => {
+      const spoken = event.results[0][0].transcript
+        .toLowerCase()
+        .trim()
+        .replace(/[.,!?]/g, "");
+
+      const expected = item.word.toLowerCase();
+
+      if (spoken === expected) {
+        feedback.textContent =
+          "Great job! You pronounced the word correctly 🎀";
+
+        if (!pronunciationPracticed.includes(item.word)) {
+          pronunciationPracticed.push(item.word);
+
+          localStorage.setItem(
+            "fluentEraPronunciationPracticed",
+            JSON.stringify(pronunciationPracticed)
+          );
+
+          updatePronunciationStats();
+        }
+      } else {
+        feedback.textContent =
+          'I heard "' + spoken +
+          '". Try listening again and repeating "' +
+          item.word + '".';
+      }
+    };
+
+    recognition.onerror = () => {
+      feedback.textContent =
+        "I couldn't hear you clearly. Please try again ♡";
+    };
+
+    recognition.start();
+  }
+);
+
+const pronunciationQuestions = [
+  {
+    question: "Which word means feeling sure about yourself?",
+    options: ["Confident", "Grateful", "Comfortable"],
+    answer: "Confident"
+  },
+  {
+    question: "Which word means thankful?",
+    options: ["Beautiful", "Grateful", "Thoughtful"],
+    answer: "Grateful"
+  },
+  {
+    question: "Which word describes the natural world around us?",
+    options: ["Achievement", "Opportunity", "Environment"],
+    answer: "Environment"
+  },
+  {
+    question: "Which word means a chance to do something?",
+    options: ["Opportunity", "Comfortable", "Beautiful"],
+    answer: "Opportunity"
+  }
+];
+
+let currentPronunciationQuestion = 0;
+
+function showPronunciationQuestion() {
+  pronunciationAnswered = false;
+
+  const question =
+    pronunciationQuestions[currentPronunciationQuestion];
+
+  document.getElementById("pronunciation-question").textContent =
+    question.question;
+
+  document.getElementById("pronunciation-quiz-feedback").textContent =
+    "";
+
+  const container =
+    document.getElementById("pronunciation-options");
+
+  container.innerHTML = "";
+
+  question.options.forEach(option => {
+    const button = document.createElement("button");
+    button.className = "quiz-option";
+    button.textContent = option;
+
+    button.addEventListener("click", () => {
+      if (pronunciationAnswered) return;
+
+      pronunciationAnswered = true;
+      pronunciationAttempts++;
+
+      const feedback =
+        document.getElementById("pronunciation-quiz-feedback");
+
+      if (option === question.answer) {
+        pronunciationCorrect++;
+        feedback.textContent = "Correct answer! Well done 🎀";
+      } else {
+        feedback.textContent =
+          "Not quite! The correct answer is " +
+          question.answer + ".";
+      }
+
+      updatePronunciationStats();
+    });
+
+    container.appendChild(button);
+  });
+}
+
+document.getElementById("pronunciation-next").addEventListener(
+  "click",
+  () => {
+    currentPronunciationQuestion =
+      (currentPronunciationQuestion + 1) %
+      pronunciationQuestions.length;
+
+    showPronunciationQuestion();
+  }
+);
+
+document.getElementById("pronunciation-word").textContent =
+  pronunciationWords[0].word;
+
+showPronunciationWord(0);
+renderPronunciationWords();
+updatePronunciationStats();
+showPronunciationQuestion();
+
 
 
 
