@@ -114,7 +114,64 @@
       </section>
 
       <section class="page placeholder-page" id="page-speaking"><span class="page-icon">♡</span><p class="eyebrow">SPEAKING ROOM</p><h1>Let your voice<br><em>take the lead.</em></h1><p>This is where we'll build your conversation practice: everyday topics, role-play and an AI speaking partner.</p><div class="coming-card"><strong>Coming in Phase 2</strong><span>Your first conversation activities will live here.</span></div></section>
-      <section class="page placeholder-page" id="page-vocabulary"><span class="page-icon">✿</span><p class="eyebrow">VOCABULARY GARDEN</p><h1>Grow your<br><em>word collection.</em></h1><p>Save useful words, learn their meanings and revisit them with quick flashcards.</p><div class="coming-card"><strong>Coming in Phase 2</strong><span>Word lists, flashcards and spaced revision.</span></div></section>
+      
+<section class="page learning-page" id="page-vocabulary">
+  <div class="learning-header">
+    <p class="eyebrow">YOUR PERSONAL WORD COLLECTION ✿</p>
+    <h1>Vocabulary <em>garden.</em></h1>
+    <p class="intro">Discover new words, grow your vocabulary and make English part of your everyday life.</p>
+  </div>
+
+  <div class="vocab-stats">
+    <div class="vocab-stat"><span>🌷</span><strong id="vocab-total">0</strong><small>Words available</small></div>
+    <div class="vocab-stat"><span>♡</span><strong id="vocab-favorites">0</strong><small>My favorites</small></div>
+    <div class="vocab-stat"><span>✨</span><strong id="vocab-learned">0</strong><small>Words practiced</small></div>
+  </div>
+
+  <div class="vocab-toolbar">
+    <input id="vocab-search" type="search" placeholder="Search for a word...">
+    <select id="vocab-category">
+      <option value="all">All categories</option>
+      <option value="daily">Daily life</option>
+      <option value="emotions">Emotions</option>
+      <option value="university">University</option>
+      <option value="travel">Travel</option>
+      <option value="personality">Personality</option>
+    </select>
+    <button id="show-favorites" class="secondary-button">♡ Favorites</button>
+  </div>
+
+  <p class="eyebrow">EXPLORE & DISCOVER</p>
+  <h2>Your word collection</h2>
+  <div id="vocab-word-list" class="vocab-word-grid"></div>
+
+  <section class="vocab-study panel">
+    <p class="eyebrow">TIME TO PRACTICE ♡</p>
+    <h2>Your flashcards</h2>
+    <p class="study-description">Test your memory and discover how much you've learned.</p>
+    <div class="flashcard">
+      <span class="flashcard-label">ENGLISH WORD</span>
+      <h3 id="flashcard-word">Discover</h3>
+      <p id="flashcard-phonetic">/dɪˈskʌvər/</p>
+      <button id="flashcard-reveal" class="secondary-button">Reveal meaning ♡</button>
+      <div id="flashcard-meaning" class="flashcard-meaning" hidden></div>
+    </div>
+    <div class="flashcard-actions">
+      <button id="flashcard-previous" class="secondary-button">← Previous</button>
+      <button id="flashcard-next" class="primary-button">Next word →</button>
+    </div>
+  </section>
+
+  <section class="vocab-quiz panel">
+    <p class="eyebrow">A LITTLE CHALLENGE ✨</p>
+    <h2>Vocabulary quiz</h2>
+    <p id="vocab-quiz-question">What does "thoughtful" mean?</p>
+    <div id="vocab-quiz-options" class="quiz-options"></div>
+    <p id="vocab-quiz-feedback" aria-live="polite"></p>
+    <button id="vocab-quiz-next" class="secondary-button">Next question →</button>
+  </section>
+</section>
+
       <section class="page placeholder-page" id="page-grammar"><span class="page-icon">✎</span><p class="eyebrow">GRAMMAR STUDIO</p><h1>Make every<br><em>sentence stronger.</em></h1><p>Clear lessons and short exercises to help you use English with confidence.</p><div class="coming-card"><strong>Coming in Phase 2</strong><span>Grammar lessons and interactive quizzes.</span></div></section>
       <section class="page placeholder-page" id="page-listening"><span class="page-icon">♫</span><p class="eyebrow">LISTENING LOUNGE</p><h1>Train your ear<br><em>for real English.</em></h1><p>Practice with short listening activities, comprehension questions and useful expressions.</p><div class="coming-card"><strong>Coming in Phase 2</strong><span>Listening exercises and comprehension checks.</span></div></section>
       <section class="page placeholder-page" id="page-writing"><span class="page-icon">▤</span><p class="eyebrow">WRITING CORNER</p><h1>Write with<br><em>more confidence.</em></h1><p>Practice messages, journal entries and short texts in English.</p><div class="coming-card"><strong>Coming in Phase 2</strong><span>Writing prompts and correction tools.</span></div></section>
