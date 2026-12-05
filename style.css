@@ -335,4 +335,408 @@ h2 { font-family:"Playfair Display",serif; font-size:21px; margin:0; }
     flex-direction: column;
   }
 }
+/* ===== FLUENT ERA - GRAMMAR STUDIO ===== */
+
+#page-grammar .learning-header {
+  margin-bottom: 28px;
+}
+
+#page-grammar .vocab-stats {
+  margin-bottom: 35px;
+}
+
+#grammar-lessons {
+  margin: 18px 0 35px;
+}
+
+.grammar-lesson-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 20px;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.grammar-lesson-card h3 {
+  margin: 0;
+  color: var(--text);
+  font-size: 17px;
+}
+
+.grammar-lesson-card p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.grammar-lesson-card .lesson-tag {
+  color: var(--pink-dark);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.grammar-lesson-card button {
+  align-self: flex-start;
+  margin-top: 5px;
+}
+
+#grammar-lesson-area,
+#page-grammar .vocab-quiz {
+  margin-top: 25px;
+}
+
+#grammar-lesson-explanation {
+  color: var(--muted);
+  line-height: 1.8;
+  font-size: 14px;
+}
+
+.grammar-example {
+  background: var(--surface-soft);
+  border-radius: 14px;
+  padding: 14px;
+  margin: 12px 0;
+  color: var(--text);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.grammar-example strong {
+  color: var(--pink-dark);
+}
+
+#grammar-complete {
+  margin-top: 15px;
+}
+
+#grammar-complete:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}
+
+#grammar-feedback {
+  min-height: 24px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--pink-dark);
+}
+
+#grammar-options {
+  margin: 18px 0;
+}
+
+@media (max-width: 600px) {
+  .grammar-lesson-card {
+    padding: 16px;
+  }
+}
+/* ===== FLUENT ERA - GRAMMAR STUDIO ===== */
+
+#page-grammar .learning-header {
+  margin-bottom: 28px;
+}
+
+#page-grammar .vocab-stats {
+  margin-bottom: 35px;
+}
+
+#grammar-lessons {
+  margin: 18px 0 35px;
+}
+
+.grammar-lesson-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 20px;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.grammar-lesson-card h3 {
+  margin: 0;
+  color: var(--text);
+  font-size: 17px;
+}
+
+.grammar-lesson-card p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.grammar-lesson-card .lesson-tag {
+  color: var(--pink-dark);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.grammar-lesson-card button {
+  align-self: flex-start;
+  margin-top: 5px;
+}
+
+#grammar-lesson-area,
+#page-grammar .vocab-quiz {
+  margin-top: 25px;
+}
+
+#grammar-lesson-explanation {
+  color: var(--muted);
+  line-height: 1.8;
+  font-size: 14px;
+}
+
+.grammar-example {
+  background: var(--surface-soft);
+  border-radius: 14px;
+  padding: 14px;
+  margin: 12px 0;
+  color: var(--text);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.grammar-example strong {
+  color: var(--pink-dark);
+}
+
+#grammar-complete {
+  margin-top: 15px;
+}
+
+#grammar-complete:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}
+
+#grammar-feedback {
+  min-height: 24px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--pink-dark);
+}
+
+#grammar-options {
+  margin: 18px 0;
+}
+
+@media (max-width: 600px) {
+  .grammar-lesson-card {
+    padding: 16px;
+  }
+}
+
+/* ===== FLUENT ERA - GRAMMAR STUDIO ===== */
+
+#page-grammar .learning-header {
+  margin-bottom: 28px;
+}
+
+#page-grammar .vocab-stats {
+  margin-bottom: 35px;
+}
+
+#grammar-lessons {
+  margin: 18px 0 35px;
+}
+
+.grammar-lesson-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 20px;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.grammar-lesson-card h3 {
+  margin: 0;
+  color: var(--text);
+  font-size: 17px;
+}
+
+.grammar-lesson-card p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.grammar-lesson-card .lesson-tag {
+  color: var(--pink-dark);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.grammar-lesson-card button {
+  align-self: flex-start;
+  margin-top: 5px;
+}
+
+#grammar-lesson-area,
+#page-grammar .vocab-quiz {
+  margin-top: 25px;
+}
+
+#grammar-lesson-explanation {
+  color: var(--muted);
+  line-height: 1.8;
+  font-size: 14px;
+}
+
+.grammar-example {
+  background: var(--surface-soft);
+  border-radius: 14px;
+  padding: 14px;
+  margin: 12px 0;
+  color: var(--text);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.grammar-example strong {
+  color: var(--pink-dark);
+}
+
+#grammar-complete {
+  margin-top: 15px;
+}
+
+#grammar-complete:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}
+
+#grammar-feedback {
+  min-height: 24px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--pink-dark);
+}
+
+#grammar-options {
+  margin: 18px 0;
+}
+
+@media (max-width: 600px) {
+  .grammar-lesson-card {
+    padding: 16px;
+  }
+}
+
+/* ===== FLUENT ERA - GRAMMAR STUDIO ===== */
+
+#page-grammar .learning-header {
+  margin-bottom: 28px;
+}
+
+#page-grammar .vocab-stats {
+  margin-bottom: 35px;
+}
+
+#grammar-lessons {
+  margin: 18px 0 35px;
+}
+
+.grammar-lesson-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 20px;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.grammar-lesson-card h3 {
+  margin: 0;
+  color: var(--text);
+  font-size: 17px;
+}
+
+.grammar-lesson-card p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.grammar-lesson-card .lesson-tag {
+  color: var(--pink-dark);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.grammar-lesson-card button {
+  align-self: flex-start;
+  margin-top: 5px;
+}
+
+#grammar-lesson-area,
+#page-grammar .vocab-quiz {
+  margin-top: 25px;
+}
+
+#grammar-lesson-explanation {
+  color: var(--muted);
+  line-height: 1.8;
+  font-size: 14px;
+}
+
+.grammar-example {
+  background: var(--surface-soft);
+  border-radius: 14px;
+  padding: 14px;
+  margin: 12px 0;
+  color: var(--text);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.grammar-example strong {
+  color: var(--pink-dark);
+}
+
+#grammar-complete {
+  margin-top: 15px;
+}
+
+#grammar-complete:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}
+
+#grammar-feedback {
+  min-height: 24px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--pink-dark);
+}
+
+#grammar-options {
+  margin: 18px 0;
+}
+
+@media (max-width: 600px) {
+  .grammar-lesson-card {
+    padding: 16px;
+  }
+}
+
+
 
