@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#fff7fa">
+  <title>Fluent Era — Your English era starts here</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="Fluent Era home">
+        <span class="brand-mark">f.</span>
+        <span><strong>fluent era</strong><small>YOUR ENGLISH JOURNEY</small></span>
+      </a>
+
+      <div class="nav-label">YOUR SPACE</div>
+      <nav class="main-nav" aria-label="Main navigation">
+        <button class="nav-item active" data-page="home"><span class="nav-icon">⌂</span> Home</button>
+        <button class="nav-item" data-page="speaking"><span class="nav-icon">♡</span> Speaking room</button>
+        <button class="nav-item" data-page="vocabulary"><span class="nav-icon">✿</span> Vocabulary garden</button>
+        <button class="nav-item" data-page="grammar"><span class="nav-icon">✎</span> Grammar studio</button>
+        <button class="nav-item" data-page="listening"><span class="nav-icon">♫</span> Listening lounge</button>
+        <button class="nav-item" data-page="writing"><span class="nav-icon">▤</span> Writing corner</button>
+        <button class="nav-item" data-page="pronunciation"><span class="nav-icon">◖</span> Pronunciation lab</button>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="mini-quote">
+          <span class="quote-flower">✿</span>
+          <p>Little by little, one travels far.</p>
+          <small>— J.R.R. Tolkien</small>
+        </div>
+        <button class="nav-item" data-page="progress"><span class="nav-icon">↗</span> My progress</button>
+        <button class="nav-item" data-page="settings"><span class="nav-icon">⚙</span> Settings</button>
+        <div class="profile">
+          <div class="avatar">FE</div>
+          <div><strong>My learning space</strong><small>Intermediate · B1–B2</small></div>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div class="mobile-brand"><span class="brand-mark">f.</span><strong>fluent era</strong></div>
+        <div class="topbar-right">
+          <span class="date-label" id="today-label">YOUR DAILY SPACE</span>
+          <button class="icon-button" id="theme-toggle" aria-label="Toggle dark mode" title="Toggle dark mode">☾</button>
+          <div class="top-avatar">FE</div>
+        </div>
+      </header>
+
+      <section class="page active-page" id="page-home">
+        <div class="welcome-row">
+          <div>
+            <p class="eyebrow">A NEW DAY, A NEW CHAPTER ✨</p>
+            <h1>Your English era<br><em>starts here.</em></h1>
+            <p class="intro">A little practice today can take you a long way tomorrow.</p>
+          </div>
+          <div class="welcome-art" aria-hidden="true">
+            <span class="art-star star-one">✦</span><span class="art-star star-two">✧</span>
+            <div class="art-card"><span class="art-heart">♡</span><strong>YOU<br>GOT THIS</strong><small>keep growing</small></div>
+            <span class="art-flower">✿</span>
+          </div>
+        </div>
+
+        <div class="stats-grid">
+          <article class="stat-card">
+            <div class="stat-icon pink-icon">🔥</div>
+            <div><span class="stat-caption">CURRENT STREAK</span><strong class="stat-number"><span id="streak-count">1</span> day</strong><small>Show up for yourself</small></div>
+          </article>
+          <article class="stat-card">
+            <div class="stat-icon lilac-icon">◷</div>
+            <div><span class="stat-caption">DAILY GOAL</span><strong class="stat-number">20 min</strong><small>Your time, your progress</small></div>
+          </article>
+          <article class="stat-card">
+            <div class="stat-icon peach-icon">✧</div>
+            <div><span class="stat-caption">YOUR LEVEL</span><strong class="stat-number">B1–B2</strong><small>Intermediate learner</small></div>
+          </article>
+        </div>
+
+        <div class="content-grid">
+          <section class="panel daily-panel">
+            <div class="section-heading">
+              <div><p class="eyebrow">MAKE TODAY COUNT</p><h2>Your daily challenge</h2></div>
+              <span class="pill">TODAY'S PICK</span>
+            </div>
+            <div class="challenge-box">
+              <div class="challenge-icon">☕</div>
+              <div class="challenge-copy"><span class="challenge-type">SPEAKING · 5 MIN</span><h3>Talk about your perfect day</h3><p>Describe what your ideal day would look like, from morning to evening.</p></div>
+            </div>
+            <button class="primary-button" data-page="speaking">Start today's practice <span>↗</span></button>
+          </section>
+
+          <section class="panel goal-panel">
+            <div class="section-heading"><div><p class="eyebrow">SMALL STEPS MATTER</p><h2>Daily progress</h2></div><span class="goal-sparkle">✧</span></div>
+            <div class="progress-ring" aria-label="0 of 20 minutes completed"><div><strong id="minutes-done">0</strong><span>/ 20 min</span></div></div>
+            <p class="goal-message">Your journey is made of little moments. Let's make today one of them.</p>
+            <button class="text-button" id="add-minute">＋ Add 5 practice minutes</button>
+          </section>
+        </div>
+
+        <div class="section-heading quick-heading"><div><p class="eyebrow">CHOOSE YOUR NEXT STEP</p><h2>Explore your learning space</h2></div><span class="soft-note">Made for your growth ♡</span></div>
+        <div class="feature-grid">
+          <button class="feature-card feature-speaking" data-page="speaking"><span class="feature-symbol">♡</span><span class="feature-title">Speaking room</span><span class="feature-desc">Find your voice, one conversation at a time.</span><span class="feature-arrow">↗</span></button>
+          <button class="feature-card feature-vocab" data-page="vocabulary"><span class="feature-symbol">✿</span><span class="feature-title">Vocabulary garden</span><span class="feature-desc">Collect words and make them yours.</span><span class="feature-arrow">↗</span></button>
+          <button class="feature-card feature-grammar" data-page="grammar"><span class="feature-symbol">✎</span><span class="feature-title">Grammar studio</span><span class="feature-desc">Build confidence with every sentence.</span><span class="feature-arrow">↗</span></button>
+          <button class="feature-card feature-listening" data-page="listening"><span class="feature-symbol">♫</span><span class="feature-title">Listening lounge</span><span class="feature-desc">Tune your ear to natural English.</span><span class="feature-arrow">↗</span></button>
+        </div>
+      </section>
+
+      <section class="page placeholder-page" id="page-speaking"><span class="page-icon">♡</span><p class="eyebrow">SPEAKING ROOM</p><h1>Let your voice<br><em>take the lead.</em></h1><p>This is where we'll build your conversation practice: everyday topics, role-play and an AI speaking partner.</p><div class="coming-card"><strong>Coming in Phase 2</strong><span>Your first conversation activities will live here.</span></div></section>
+      <section class="page placeholder-page" id="page-vocabulary"><span class="page-icon">✿</span><p class="eyebrow">VOCABULARY GARDEN</p><h1>Grow your<br><em>word collection.</em></h1><p>Save useful words, learn their meanings and revisit them with quick flashcards.</p><div class="coming-card"><strong>Coming in Phase 2</strong><span>Word lists, flashcards and spaced revision.</span></div></section>
+      <section class="page placeholder-page" id="page-grammar"><span class="page-icon">✎</span><p class="eyebrow">GRAMMAR STUDIO</p><h1>Make every<br><em>sentence stronger.</em></h1><p>Clear lessons and short exercises to help you use English with confidence.</p><div class="coming-card"><strong>Coming in Phase 2</strong><span>Grammar lessons and interactive quizzes.</span></div></section>
+      <section class="page placeholder-page" id="page-listening"><span class="page-icon">♫</span><p class="eyebrow">LISTENING LOUNGE</p><h1>Train your ear<br><em>for real English.</em></h1><p>Practice with short listening activities, comprehension questions and useful expressions.</p><div class="coming-card"><strong>Coming in Phase 2</strong><span>Listening exercises and comprehension checks.</span></div></section>
+      <section class="page placeholder-page" id="page-writing"><span class="page-icon">▤</span><p class="eyebrow">WRITING CORNER</p><h1>Write with<br><em>more confidence.</em></h1><p>Practice messages, journal entries and short texts in English.</p><div class="coming-card"><strong>Coming in Phase 2</strong><span>Writing prompts and correction tools.</span></div></section>
+      <section class="page placeholder-page" id="page-pronunciation"><span class="page-icon">◖</span><p class="eyebrow">PRONUNCIATION LAB</p><h1>Speak clearly.<br><em>Feel confident.</em></h1><p>We'll add listening models, repeat-after-me practice and pronunciation feedback.</p><div class="coming-card"><strong>Coming in Phase 3</strong><span>Pronunciation practice and speech tools.</span></div></section>
+      <section class="page placeholder-page" id="page-progress"><span class="page-icon">↗</span><p class="eyebrow">MY PROGRESS</p><h1>Look how far<br><em>you can go.</em></h1><p>Your learning time and streak will appear here as you use Fluent Era.</p><div class="coming-card"><strong>Your progress starts today</strong><span>Keep showing up, even for five minutes.</span></div></section>
+      <section class="page placeholder-page" id="page-settings"><span class="page-icon">⚙</span><p class="eyebrow">SETTINGS</p><h1>Make this space<br><em>feel like yours.</em></h1><p>Choose your theme and personalize your learning experience.</p><div class="coming-card"><strong>Theme preference</strong><span>Use the moon button in the top-right corner to switch between light and dark mode.</span></div></section>
+
+      <footer class="footer">FLUENT ERA <span>·</span> BECOME FLUENT, ONE DAY AT A TIME ♡</footer>
+    </main>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
