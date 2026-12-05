@@ -1132,6 +1132,80 @@ h2 { font-family:"Playfair Display",serif; font-size:21px; margin:0; }
     font-size: 12px;
   }
 }
+/* ===== FLUENT ERA - SETTINGS ===== */
+
+#page-settings .learning-header {
+  margin-bottom: 28px;
+}
+
+.settings-panel {
+  margin-bottom: 22px;
+}
+
+.settings-choice {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  padding: 17px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.settings-choice:last-of-type {
+  border-bottom: none;
+}
+
+.settings-choice div {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.settings-choice strong {
+  color: var(--text);
+  font-size: 14px;
+}
+
+.settings-choice small {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.settings-choice button {
+  flex-shrink: 0;
+}
+
+#settings-goal-feedback,
+#settings-level-feedback,
+#settings-reset-feedback {
+  color: var(--pink-dark);
+  font-size: 13px;
+  line-height: 1.6;
+  margin-top: 12px;
+}
+
+#settings-reset-progress {
+  width: 100%;
+  margin-top: 10px;
+}
+
+#page-settings .vocab-quiz small {
+  display: block;
+  margin-top: 15px;
+  color: var(--muted);
+}
+
+@media (max-width: 400px) {
+  .settings-choice {
+    align-items: flex-start;
+  }
+
+  .settings-choice button {
+    font-size: 11px;
+    padding: 9px 12px;
+  }
+}
+
 
 
 
