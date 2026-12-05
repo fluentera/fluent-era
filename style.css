@@ -1205,6 +1205,221 @@ h2 { font-family:"Playfair Display",serif; font-size:21px; margin:0; }
     padding: 9px 12px;
   }
 }
+/* ===== FLUENT ERA - SPEAKING ROOM ===== */
+
+#page-speaking .learning-header {
+  margin-bottom: 28px;
+}
+
+.speaking-prompt-card {
+  background: var(--surface-soft);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 24px 18px;
+  margin: 22px 0;
+  text-align: center;
+}
+
+.speaking-decoration {
+  font-size: 28px;
+  color: var(--pink);
+}
+
+.speaking-prompt-card h3 {
+  color: var(--text);
+  font-size: 19px;
+  line-height: 1.6;
+  margin: 12px 0;
+}
+
+.speaking-prompt-card > p:not(.eyebrow) {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.speaking-prompt-card button {
+  margin-top: 12px;
+}
+
+.speaking-microphone {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 13px;
+  padding: 25px 10px;
+}
+
+.speaking-mic-circle {
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  background: var(--surface-soft);
+  border: 2px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 36px;
+  transition: .25s ease;
+}
+
+.speaking-mic-circle.recording {
+  border-color: var(--pink);
+  box-shadow: 0 0 0 8px rgba(232, 143, 178, .15);
+  transform: scale(1.05);
+}
+
+#speaking-status {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+#speaking-start,
+#speaking-stop {
+  width: 100%;
+  max-width: 260px;
+}
+
+#speaking-stop:disabled {
+  opacity: .45;
+  cursor: not-allowed;
+}
+
+.speaking-transcript {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 18px;
+  margin: 12px 0 20px;
+}
+
+#speaking-transcript {
+  color: var(--text);
+  font-size: 14px;
+  line-height: 1.8;
+  min-height: 55px;
+  overflow-wrap: anywhere;
+}
+
+#speaking-feedback {
+  color: var(--pink-dark);
+  font-size: 13px;
+  line-height: 1.7;
+  margin-top: 12px;
+}
+
+#speaking-next {
+  width: 100%;
+}
+
+.ai-teacher-card {
+  background: var(--surface-soft);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 24px 18px;
+  margin: 20px 0;
+  text-align: center;
+}
+
+.ai-teacher-avatar {
+  width: 65px;
+  height: 65px;
+  background: var(--surface);
+  border-radius: 50%;
+  margin: 0 auto 15px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 30px;
+}
+
+.ai-teacher-card h3 {
+  font-size: 17px;
+  margin-bottom: 10px;
+}
+
+.ai-teacher-card p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.8;
+  margin-bottom: 15px;
+}
+
+.ai-chat-messages {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 20px 0;
+}
+
+.ai-message {
+  align-self: flex-start;
+  max-width: 90%;
+  background: var(--surface-soft);
+  border: 1px solid var(--line);
+  border-radius: 16px 16px 16px 4px;
+  padding: 13px 15px;
+  color: var(--text);
+  font-size: 13px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+.ai-message.user-message {
+  align-self: flex-end;
+  background: var(--pink);
+  color: #fff;
+  border-color: var(--pink);
+  border-radius: 16px 16px 4px 16px;
+}
+
+#ai-chat-input {
+  min-height: 90px;
+}
+
+#ai-chat-send {
+  width: 100%;
+}
+
+#ai-chat-status {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.6;
+  margin-top: 12px;
+}
+
+.speaking-expression {
+  padding: 15px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.speaking-expression:last-child {
+  border-bottom: none;
+}
+
+.speaking-expression strong {
+  color: var(--pink-dark);
+  font-size: 14px;
+}
+
+.speaking-expression p {
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: 6px;
+}
+
+@media (max-width: 400px) {
+  .speaking-prompt-card {
+    padding: 20px 13px;
+  }
+
+  .speaking-prompt-card h3 {
+    font-size: 17px;
+  }
+}
+
 
 
 
