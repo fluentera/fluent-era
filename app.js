@@ -297,4 +297,276 @@ renderVocabulary();
 updateVocabStats();
 showFlashcard();
 showQuiz();
+/* ===== FLUENT ERA - GRAMMAR STUDIO ===== */
+
+const grammarLessons = [
+  {
+    title: "Present Simple",
+    level: "BASIC GRAMMAR",
+    description: "Talk about habits, routines and facts.",
+    explanation: "We use the Present Simple for habits, repeated actions and general truths. With he, she or it, we usually add -s to the verb.",
+    examples: [
+      "I study English every day.",
+      "She works at a university.",
+      "The sun rises in the east."
+    ],
+    question: "She _____ English every morning.",
+    options: ["study", "studies", "studying"],
+    answer: "studies",
+    reason: "With she, we add -s to the verb: studies."
+  },
+  {
+    title: "Present Continuous",
+    level: "VERB TENSES",
+    description: "Describe actions happening right now.",
+    explanation: "We use am, is or are + verb-ing for actions happening now or around the present moment.",
+    examples: [
+      "I am learning English.",
+      "She is reading a book.",
+      "They are studying together."
+    ],
+    question: "They _____ watching a movie now.",
+    options: ["is", "are", "am"],
+    answer: "are",
+    reason: "We use are with they."
+  },
+  {
+    title: "Past Simple",
+    level: "VERB TENSES",
+    description: "Talk about completed actions in the past.",
+    explanation: "We use the Past Simple for actions that started and finished in the past. Regular verbs usually take -ed. Irregular verbs have different forms.",
+    examples: [
+      "I visited my friend yesterday.",
+      "She went to school.",
+      "We watched a film last night."
+    ],
+    question: "Yesterday, I _____ to the library.",
+    options: ["go", "went", "going"],
+    answer: "went",
+    reason: "Went is the past form of the irregular verb go."
+  },
+  {
+    title: "Present Perfect",
+    level: "INTERMEDIATE",
+    description: "Connect past experiences to the present.",
+    explanation: "We form the Present Perfect with have or has + past participle. It describes experiences or past actions connected to the present.",
+    examples: [
+      "I have finished my homework.",
+      "She has visited London.",
+      "We have never tried sushi."
+    ],
+    question: "She _____ finished her assignment.",
+    options: ["have", "has", "having"],
+    answer: "has",
+    reason: "We use has with he, she and it."
+  },
+  {
+    title: "Future with Will",
+    level: "BASIC GRAMMAR",
+    description: "Speak about predictions and future decisions.",
+    explanation: "We use will + the base form of the verb to make predictions, promises and spontaneous decisions.",
+    examples: [
+      "I will call you tomorrow.",
+      "It will probably rain.",
+      "I will help you."
+    ],
+    question: "I think she _____ pass the exam.",
+    options: ["will", "is", "did"],
+    answer: "will",
+    reason: "Will is used to express a prediction about the future."
+  }
+];
+
+let grammarCompleted = JSON.parse(
+  localStorage.getItem("fluentEraGrammarCompleted") || "[]"
+);
+
+let grammarCorrect = Number(
+  localStorage.getItem("fluentEraGrammarCorrect") || 0
+);
+
+let grammarAttempts = Number(
+  localStorage.getItem("fluentEraGrammarAttempts") || 0
+);
+
+let currentGrammarLesson = null;
+let grammarAnswered = false;
+
+const grammarLessonContainer = document.getElementById("grammar-lessons");
+
+function updateGrammarStats() {
+  document.getElementById("grammar-total").textContent =
+    grammarLessons.length;
+
+  document.getElementById("grammar-completed").textContent =
+    grammarCompleted.length;
+
+  const percentage = grammarAttempts === 0
+    ? 0
+    : Math.round((grammarCorrect / grammarAttempts) * 100);
+
+  document.getElementById("grammar-score").textContent =
+    percentage + "%";
+}
+
+function renderGrammarLessons() {
+  grammarLessonContainer.innerHTML = "";
+
+  grammarLessons.forEach((lesson, index) => {
+    const card = document.createElement("article");
+    card.className = "grammar-lesson-card";
+
+    const tag = document.createElement("span");
+    tag.className = "lesson-tag";
+    tag.textContent = lesson.level;
+
+    const title = document.createElement("h3");
+    title.textContent = lesson.title;
+
+    const description = document.createElement("p");
+    description.textContent = lesson.description;
+
+    const status = document.createElement("small");
+    status.textContent = grammarCompleted.includes(lesson.title)
+      ? "✓ COMPLETED"
+      : "♡ NOT COMPLETED";
+
+    const button = document.createElement("button");
+    button.className = "secondary-button";
+    button.textContent = "Start lesson →";
+
+    button.addEventListener("click", () => {
+      openGrammarLesson(index);
+    });
+
+    card.append(tag, title, description, status, button);
+    grammarLessonContainer.appendChild(card);
+  });
+}
+
+function openGrammarLesson(index) {
+  currentGrammarLesson = index;
+  grammarAnswered = false;
+
+  const lesson = grammarLessons[index];
+
+  document.getElementById("grammar-lesson-title").textContent =
+    lesson.title;
+
+  document.getElementById("grammar-lesson-explanation").textContent =
+    lesson.explanation;
+
+  const examplesContainer = document.getElementById("grammar-examples");
+  examplesContainer.innerHTML = "";
+
+  lesson.examples.forEach(example => {
+    const paragraph = document.createElement("p");
+    paragraph.className = "grammar-example";
+    paragraph.textContent = "♡ " + example;
+    examplesContainer.appendChild(paragraph);
+  });
+
+  const completeButton = document.getElementById("grammar-complete");
+  completeButton.disabled = false;
+  completeButton.textContent = grammarCompleted.includes(lesson.title)
+    ? "✓ Already completed"
+    : "Mark as completed ♡";
+
+  showGrammarQuestion();
+
+  document.getElementById("grammar-lesson-area").scrollIntoView({
+    behavior: "smooth",
+    block: "start"
+  });
+}
+
+function showGrammarQuestion() {
+  if (currentGrammarLesson === null) return;
+
+  const lesson = grammarLessons[currentGrammarLesson];
+
+  grammarAnswered = false;
+
+  document.getElementById("grammar-question").textContent =
+    lesson.question;
+
+  document.getElementById("grammar-feedback").textContent = "";
+
+  const optionsContainer = document.getElementById("grammar-options");
+  optionsContainer.innerHTML = "";
+
+  lesson.options.forEach(option => {
+    const button = document.createElement("button");
+    button.className = "quiz-option";
+    button.textContent = option;
+
+    button.addEventListener("click", () => {
+      if (grammarAnswered) return;
+
+      grammarAnswered = true;
+      grammarAttempts++;
+
+      const feedback = document.getElementById("grammar-feedback");
+
+      if (option === lesson.answer) {
+        grammarCorrect++;
+        feedback.textContent = "Correct! " + lesson.reason + " 🎀";
+        button.textContent = "✓ " + option;
+      } else {
+        feedback.textContent =
+          "Not quite! The correct answer is " +
+          lesson.answer + ". " + lesson.reason;
+      }
+
+      localStorage.setItem(
+        "fluentEraGrammarCorrect",
+        String(grammarCorrect)
+      );
+
+      localStorage.setItem(
+        "fluentEraGrammarAttempts",
+        String(grammarAttempts)
+      );
+
+      updateGrammarStats();
+    });
+
+    optionsContainer.appendChild(button);
+  });
+}
+
+document.getElementById("grammar-complete").addEventListener("click", () => {
+  if (currentGrammarLesson === null) return;
+
+  const lesson = grammarLessons[currentGrammarLesson].title;
+
+  if (!grammarCompleted.includes(lesson)) {
+    grammarCompleted.push(lesson);
+
+    localStorage.setItem(
+      "fluentEraGrammarCompleted",
+      JSON.stringify(grammarCompleted)
+    );
+  }
+
+  updateGrammarStats();
+  renderGrammarLessons();
+
+  document.getElementById("grammar-complete").textContent =
+    "✓ Lesson completed!";
+});
+
+document.getElementById("grammar-next").addEventListener("click", () => {
+  if (currentGrammarLesson === null) {
+    document.getElementById("grammar-feedback").textContent =
+      "Choose a lesson first ♡";
+    return;
+  }
+
+  showGrammarQuestion();
+});
+
+renderGrammarLessons();
+updateGrammarStats();
+
 
