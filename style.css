@@ -809,6 +809,103 @@ h2 { font-family:"Playfair Display",serif; font-size:21px; margin:0; }
     padding: 22px 14px;
   }
 }
+/* ===== FLUENT ERA - WRITING CORNER ===== */
+
+#page-writing .learning-header {
+  margin-bottom: 28px;
+}
+
+#page-writing .vocab-stats {
+  margin-bottom: 35px;
+}
+
+.writing-select,
+.writing-editor {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 14px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  margin: 10px 0 18px;
+  outline: none;
+}
+
+.writing-select:focus,
+.writing-editor:focus {
+  border-color: var(--pink);
+}
+
+.writing-prompt {
+  background: var(--surface-soft);
+  border-radius: 14px;
+  padding: 15px;
+  color: var(--pink-dark);
+  line-height: 1.6;
+  font-size: 14px;
+}
+
+.writing-editor {
+  resize: vertical;
+  min-height: 220px;
+  line-height: 1.8;
+  font-size: 14px;
+}
+
+.writing-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 18px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.writing-toolbar strong {
+  color: var(--pink-dark);
+}
+
+#writing-save {
+  width: 100%;
+}
+
+#writing-feedback {
+  color: var(--pink-dark);
+  font-size: 13px;
+  margin-top: 12px;
+}
+
+.writing-saved-card {
+  background: var(--surface-soft);
+  border-radius: 14px;
+  padding: 15px;
+  margin: 12px 0;
+  overflow-wrap: anywhere;
+}
+
+.writing-saved-card h3 {
+  font-size: 14px;
+  margin: 0 0 8px;
+}
+
+.writing-saved-card p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.7;
+  white-space: pre-wrap;
+}
+
+.writing-saved-card button {
+  margin-top: 8px;
+}
+
+@media (max-width: 600px) {
+  .writing-editor {
+    min-height: 180px;
+  }
+}
+
 
 
 
