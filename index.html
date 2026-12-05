@@ -113,7 +113,201 @@
         </div>
       </section>
 
-      <section class="page placeholder-page" id="page-speaking"><span class="page-icon">♡</span><p class="eyebrow">SPEAKING ROOM</p><h1>Let your voice<br><em>take the lead.</em></h1><p>This is where we'll build your conversation practice: everyday topics, role-play and an AI speaking partner.</p><div class="coming-card"><strong>Coming in Phase 2</strong><span>Your first conversation activities will live here.</span></div></section>
+      
+<section class="page learning-page" id="page-speaking">
+
+  <div class="learning-header">
+    <p class="eyebrow">FIND YOUR VOICE ✿</p>
+    <h1>Speaking <em>room.</em></h1>
+    <p class="intro">
+      Speak freely, express yourself and become more confident
+      in English, one conversation at a time.
+    </p>
+  </div>
+
+  <div class="vocab-stats">
+    <div class="vocab-stat">
+      <span>🎙️</span>
+      <strong id="speaking-sessions">0</strong>
+      <small>Sessions</small>
+    </div>
+
+    <div class="vocab-stat">
+      <span>💬</span>
+      <strong id="speaking-words">0</strong>
+      <small>Words spoken</small>
+    </div>
+
+    <div class="vocab-stat">
+      <span>✨</span>
+      <strong id="speaking-topics">0</strong>
+      <small>Topics explored</small>
+    </div>
+  </div>
+
+  <!-- SPEAKING PRACTICE -->
+
+  <section class="vocab-study panel">
+    <p class="eyebrow">YOUR DAILY SPEAKING PRACTICE ♡</p>
+    <h2>Let's start talking!</h2>
+
+    <p class="study-description">
+      Choose a topic, listen to the question and answer out loud.
+    </p>
+
+    <label for="speaking-topic">Choose your topic</label>
+
+    <select id="speaking-topic" class="writing-select">
+      <option value="daily">My daily routine</option>
+      <option value="university">University life</option>
+      <option value="dreams">My dreams and ambitions</option>
+      <option value="travel">Travel and adventures</option>
+      <option value="personality">My personality</option>
+      <option value="environment">Nature and environment</option>
+    </select>
+
+    <div class="speaking-prompt-card">
+      <span class="speaking-decoration">✿</span>
+
+      <p class="eyebrow">YOUR SPEAKING QUESTION</p>
+
+      <h3 id="speaking-question">
+        Can you describe your typical day?
+      </h3>
+
+      <p id="speaking-tip">
+        Try to use the present simple tense.
+      </p>
+
+      <button id="speaking-listen" class="secondary-button">
+        🔊 Listen to the question
+      </button>
+    </div>
+
+    <div class="speaking-microphone">
+      <div class="speaking-mic-circle">
+        <span>🎙️</span>
+      </div>
+
+      <p id="speaking-status">
+        Press the microphone when you're ready.
+      </p>
+
+      <button id="speaking-start" class="primary-button">
+        Start speaking
+      </button>
+
+      <button id="speaking-stop" class="secondary-button" disabled>
+        Stop recording
+      </button>
+    </div>
+
+    <div class="speaking-transcript">
+      <p class="eyebrow">YOUR ANSWER</p>
+
+      <div id="speaking-transcript">
+        Your spoken words will appear here...
+      </div>
+
+      <p id="speaking-feedback" aria-live="polite"></p>
+    </div>
+
+    <button id="speaking-next" class="secondary-button">
+      Next question →
+    </button>
+  </section>
+
+  <!-- AI CONVERSATION -->
+
+  <section class="vocab-study panel">
+    <p class="eyebrow">MEET YOUR AI ENGLISH PARTNER ✨</p>
+
+    <h2>AI conversation</h2>
+
+    <p class="study-description">
+      Have a conversation in English, receive questions and
+      practise expressing your ideas.
+    </p>
+
+    <div class="ai-teacher-card">
+      <div class="ai-teacher-avatar">🎀</div>
+
+      <h3>Your English companion</h3>
+
+      <p>
+        Hello! I'm excited to practise English with you.
+        Let's start with a simple conversation!
+      </p>
+
+      <span class="lesson-tag">B1 — INTERMEDIATE</span>
+    </div>
+
+    <label for="ai-conversation-topic">
+      Choose a conversation topic
+    </label>
+
+    <select id="ai-conversation-topic" class="writing-select">
+      <option value="Getting to know each other">Getting to know each other</option>
+      <option value="University and studies">University and studies</option>
+      <option value="Travel and culture">Travel and culture</option>
+      <option value="Daily life and hobbies">Daily life and hobbies</option>
+      <option value="Dreams and ambitions">Dreams and ambitions</option>
+    </select>
+
+    <div id="ai-chat-messages" class="ai-chat-messages">
+      <div class="ai-message">
+        Hi there! ♡ What's your name, and how are you feeling today?
+      </div>
+    </div>
+
+    <textarea
+      id="ai-chat-input"
+      class="writing-editor"
+      rows="3"
+      placeholder="Write your answer in English..."
+    ></textarea>
+
+    <button id="ai-chat-send" class="primary-button">
+      Send message →
+    </button>
+
+    <p id="ai-chat-status" aria-live="polite">
+      Your AI conversation will be activated when we connect
+      the secure AI service.
+    </p>
+  </section>
+
+  <!-- USEFUL EXPRESSIONS -->
+
+  <section class="vocab-study panel">
+    <p class="eyebrow">SPEAK MORE NATURALLY ♡</p>
+
+    <h2>Useful expressions</h2>
+
+    <div class="speaking-expression">
+      <strong>In my opinion...</strong>
+      <p>Pour donner ton opinion.</p>
+    </div>
+
+    <div class="speaking-expression">
+      <strong>As far as I know...</strong>
+      <p>Pour exprimer ce que tu sais.</p>
+    </div>
+
+    <div class="speaking-expression">
+      <strong>What I mean is...</strong>
+      <p>Pour reformuler ton idée.</p>
+    </div>
+
+    <div class="speaking-expression">
+      <strong>Let me think about it...</strong>
+      <p>Pour prendre le temps de réfléchir.</p>
+    </div>
+
+  </section>
+
+</section>
+
       
 <section class="page learning-page" id="page-vocabulary">
   <div class="learning-header">
