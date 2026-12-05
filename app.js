@@ -866,6 +866,132 @@ document.getElementById("listening-next").addEventListener("click", () => {
 
 renderListeningLessons();
 updateListeningStats();
+/* ===== FLUENT ERA - WRITING CORNER ===== */
+
+let writingSaved = JSON.parse(
+  localStorage.getItem("fluentEraWritingSaved") || "[]"
+);
+
+const writingEditor = document.getElementById("writing-editor");
+const writingTopic = document.getElementById("writing-topic");
+
+function countWritingWords(text) {
+  const trimmed = text.trim();
+  return trimmed ? trimmed.split(/\s+/).length : 0;
+}
+
+function updateWritingStats() {
+  const totalWords = writingSaved.reduce(
+    (total, entry) => total + countWritingWords(entry.content),
+    0
+  );
+
+  document.getElementById("writing-words").textContent = totalWords;
+  document.getElementById("writing-entries").textContent =
+    writingSaved.length;
+}
+
+function updateWritingCounter() {
+  document.getElementById("writing-word-count").textContent =
+    countWritingWords(writingEditor.value);
+}
+
+writingTopic.addEventListener("change", () => {
+  document.getElementById("writing-prompt").textContent =
+    writingTopic.value || "Write freely about anything you like. ♡";
+});
+
+writingEditor.addEventListener("input", updateWritingCounter);
+
+document.getElementById("writing-clear").addEventListener("click", () => {
+  writingEditor.value = "";
+  updateWritingCounter();
+  document.getElementById("writing-feedback").textContent =
+    "Your writing space is clear ♡";
+});
+
+function renderWritingSaved() {
+  const container = document.getElementById("writing-saved-list");
+  container.innerHTML = "";
+
+  if (writingSaved.length === 0) {
+    container.textContent = "Your saved texts will appear here. ♡";
+    return;
+  }
+
+  writingSaved.forEach((entry, index) => {
+    const card = document.createElement("article");
+    card.className = "writing-saved-card";
+
+    const title = document.createElement("h3");
+    title.textContent = entry.topic;
+
+    const content = document.createElement("p");
+    content.textContent = entry.content;
+
+    const date = document.createElement("small");
+    date.textContent = entry.date;
+
+    const deleteButton = document.createElement("button");
+    deleteButton.className = "secondary-button";
+    deleteButton.textContent = "Delete";
+
+    deleteButton.addEventListener("click", () => {
+      writingSaved.splice(index, 1);
+
+      localStorage.setItem(
+        "fluentEraWritingSaved",
+        JSON.stringify(writingSaved)
+      );
+
+      renderWritingSaved();
+      updateWritingStats();
+    });
+
+    card.append(title, content, date, deleteButton);
+    container.appendChild(card);
+  });
+}
+
+document.getElementById("writing-save").addEventListener("click", () => {
+  const content = writingEditor.value.trim();
+
+  if (!content) {
+    document.getElementById("writing-feedback").textContent =
+      "Write something before saving your text ♡";
+    return;
+  }
+
+  const entry = {
+    topic: writingTopic.options[writingTopic.selectedIndex].text,
+    content: content,
+    date: new Date().toLocaleDateString("en-GB")
+  };
+
+  writingSaved.unshift(entry);
+
+  localStorage.setItem(
+    "fluentEraWritingSaved",
+    JSON.stringify(writingSaved)
+  );
+
+  writingEditor.value = "";
+  updateWritingCounter();
+  renderWritingSaved();
+  updateWritingStats();
+
+  document.getElementById("writing-feedback").textContent =
+    "Your writing has been saved successfully! 🎀";
+});
+
+renderWritingSaved();
+updateWritingStats();
+updateWritingCounter();
+
+
+
+
+
 
 
 
