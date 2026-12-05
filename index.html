@@ -548,7 +548,113 @@
 
 </section>
 
-      <section class="page placeholder-page" id="page-settings"><span class="page-icon">⚙</span><p class="eyebrow">SETTINGS</p><h1>Make this space<br><em>feel like yours.</em></h1><p>Choose your theme and personalize your learning experience.</p><div class="coming-card"><strong>Theme preference</strong><span>Use the moon button in the top-right corner to switch between light and dark mode.</span></div></section>
+      
+<section class="page learning-page" id="page-settings">
+
+  <div class="learning-header">
+    <p class="eyebrow">MAKE IT YOUR OWN ✿</p>
+    <h1>Settings <em>& preferences.</em></h1>
+    <p class="intro">
+      Personalise your learning experience and make Fluent Era feel like yours.
+    </p>
+  </div>
+
+  <section class="vocab-study panel settings-panel">
+    <p class="eyebrow">YOUR APPEARANCE ♡</p>
+    <h2>Choose your theme</h2>
+    <p class="study-description">
+      Pick the atmosphere that makes you feel comfortable.
+    </p>
+
+    <div class="settings-choice">
+      <div>
+        <strong>Light mode</strong>
+        <small>Soft and pretty pink vibes</small>
+      </div>
+      <button class="secondary-button" id="light-theme-button">
+        ☀ Light
+      </button>
+    </div>
+
+    <div class="settings-choice">
+      <div>
+        <strong>Dark mode</strong>
+        <small>A softer look for nighttime study</small>
+      </div>
+      <button class="secondary-button" id="dark-theme-button">
+        ☾ Dark
+      </button>
+    </div>
+  </section>
+
+  <section class="vocab-study panel settings-panel">
+    <p class="eyebrow">YOUR DAILY GOAL ✨</p>
+    <h2>Set your study target</h2>
+    <p class="study-description">
+      Choose how many minutes you want to practise every day.
+    </p>
+
+    <label for="settings-daily-goal">Daily goal</label>
+
+    <select id="settings-daily-goal" class="writing-select">
+      <option value="10">10 minutes</option>
+      <option value="15">15 minutes</option>
+      <option value="20">20 minutes</option>
+      <option value="30">30 minutes</option>
+      <option value="45">45 minutes</option>
+      <option value="60">60 minutes</option>
+    </select>
+
+    <p id="settings-goal-feedback" aria-live="polite"></p>
+  </section>
+
+  <section class="vocab-study panel settings-panel">
+    <p class="eyebrow">YOUR ENGLISH LEVEL ♡</p>
+    <h2>Choose your level</h2>
+    <p class="study-description">
+      Select the level you are currently working towards.
+    </p>
+
+    <select id="settings-level" class="writing-select">
+      <option value="A1">A1 — Beginner</option>
+      <option value="A2">A2 — Elementary</option>
+      <option value="B1">B1 — Intermediate</option>
+      <option value="B2">B2 — Upper Intermediate</option>
+      <option value="C1">C1 — Advanced</option>
+      <option value="C2">C2 — Proficiency</option>
+    </select>
+
+    <p id="settings-level-feedback" aria-live="polite"></p>
+  </section>
+
+  <section class="vocab-study panel settings-panel">
+    <p class="eyebrow">YOUR DATA ♡</p>
+    <h2>Manage your progress</h2>
+    <p class="study-description">
+      Your learning data is saved locally in this browser.
+    </p>
+
+    <button id="settings-reset-progress" class="secondary-button">
+      Reset my progress
+    </button>
+
+    <p id="settings-reset-feedback" aria-live="polite"></p>
+  </section>
+
+  <section class="vocab-quiz panel">
+    <p class="eyebrow">ABOUT FLUENT ERA ✿</p>
+    <h2>A little space to grow.</h2>
+    <p>
+      Fluent Era is your personal English-learning studio.
+      Learn at your own pace, practise every day and celebrate
+      every little achievement.
+    </p>
+    <span class="progress-quote">Made with love ♡</span>
+    <small>Fluent Era · 2026</small>
+  </section>
+
+</section>
+
 
       <footer class="footer">FLUENT ERA <span>·</span> BECOME FLUENT, ONE DAY AT A TIME ♡</footer>
     </main>
