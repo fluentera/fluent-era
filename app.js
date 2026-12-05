@@ -1663,6 +1663,370 @@ applyFluentEraTheme(
 
 levelSelect.value =
   localStorage.getItem("fluentEraLevel") || "B1";
+/* ===== FLUENT ERA - SPEAKING ROOM ===== */
+
+const speakingTopics = {
+  daily: [
+    {
+      question: "Can you describe your typical day?",
+      tip: "Try to use the present simple tense."
+    },
+    {
+      question: "What do you usually do in the morning?",
+      tip: "Use expressions such as 'first', 'then' and 'after that'."
+    },
+    {
+      question: "What do you enjoy doing in your free time?",
+      tip: "Try to give reasons using 'because'."
+    }
+  ],
+
+  university: [
+    {
+      question: "What are you studying at university?",
+      tip: "Use vocabulary related to your studies."
+    },
+    {
+      question: "What is your favourite subject and why?",
+      tip: "Give your opinion and explain your reasons."
+    },
+    {
+      question: "What is the most challenging part of university life?",
+      tip: "Try to describe a difficulty and how you deal with it."
+    }
+  ],
+
+  dreams: [
+    {
+      question: "What are your biggest dreams?",
+      tip: "Use 'I would like to...' and 'I hope to...'."
+    },
+    {
+      question: "Where do you see yourself in five years?",
+      tip: "Try to talk about your future plans."
+    },
+    {
+      question: "What motivates you to keep going?",
+      tip: "Use expressions such as 'I feel motivated when...'."
+    }
+  ],
+
+  travel: [
+    {
+      question: "Which country would you love to visit?",
+      tip: "Describe the place and explain why you want to go there."
+    },
+    {
+      question: "Do you prefer travelling alone or with friends?",
+      tip: "Compare both possibilities and give your opinion."
+    },
+    {
+      question: "Describe your perfect holiday.",
+      tip: "Use descriptive adjectives."
+    }
+  ],
+
+  personality: [
+    {
+      question: "How would you describe your personality?",
+      tip: "Try using three adjectives to describe yourself."
+    },
+    {
+      question: "What makes you feel confident?",
+      tip: "Explain what helps you believe in yourself."
+    },
+    {
+      question: "What is one thing you would like to improve about yourself?",
+      tip: "Use 'I would like to improve...'."
+    }
+  ],
+
+  environment: [
+    {
+      question: "Why is protecting the environment important?",
+      tip: "Try to use words such as 'nature', 'pollution' and 'ecosystem'."
+    },
+    {
+      question: "What can students do to protect nature?",
+      tip: "Use 'we can', 'we should' and 'we must'."
+    },
+    {
+      question: "How does nature contribute to our well-being?",
+      tip: "Give examples to support your answer."
+    }
+  ]
+};
+
+
+// Saved speaking statistics
+
+let speakingSessions = Number(
+  localStorage.getItem("fluentEraSpeakingSessions") || 0
+);
+
+let speakingWords = Number(
+  localStorage.getItem("fluentEraSpeakingWords") || 0
+);
+
+let speakingTopicsExplored = JSON.parse(
+  localStorage.getItem("fluentEraSpeakingTopics") || "[]"
+);
+
+let currentSpeakingTopic = "daily";
+let currentSpeakingQuestion = 0;
+let speakingRecognition = null;
+let speakingIsRecording = false;
+
+
+function updateSpeakingStats() {
+  document.getElementById("speaking-sessions").textContent =
+    speakingSessions;
+
+  document.getElementById("speaking-words").textContent =
+    speakingWords;
+
+  document.getElementById("speaking-topics").textContent =
+    speakingTopicsExplored.length;
+}
+
+
+function displaySpeakingQuestion() {
+  const questions = speakingTopics[currentSpeakingTopic];
+
+  const item = questions[currentSpeakingQuestion];
+
+  document.getElementById("speaking-question").textContent =
+    item.question;
+
+  document.getElementById("speaking-tip").textContent =
+    item.tip;
+
+  document.getElementById("speaking-transcript").textContent =
+    "Your spoken words will appear here...";
+
+  document.getElementById("speaking-feedback").textContent = "";
+}
+
+
+document.getElementById("speaking-topic").addEventListener(
+  "change",
+  event => {
+    currentSpeakingTopic = event.target.value;
+    currentSpeakingQuestion = 0;
+    displaySpeakingQuestion();
+  }
+);
+
+
+// Listen to the question
+
+document.getElementById("speaking-listen").addEventListener(
+  "click",
+  () => {
+    if (!("speechSynthesis" in window)) {
+      document.getElementById("speaking-feedback").textContent =
+        "Audio is not supported by this browser.";
+      return;
+    }
+
+    window.speechSynthesis.cancel();
+
+    const question = speakingTopics[currentSpeakingTopic]
+      [currentSpeakingQuestion].question;
+
+    const speech = new SpeechSynthesisUtterance(question);
+
+    speech.lang = "en-US";
+    speech.rate = 0.88;
+
+    window.speechSynthesis.speak(speech);
+  }
+);
+
+
+// Microphone controls
+
+const speakingStart =
+  document.getElementById("speaking-start");
+
+const speakingStop =
+  document.getElementById("speaking-stop");
+
+const speakingMic =
+  document.querySelector(".speaking-mic-circle");
+
+const speakingStatus =
+  document.getElementById("speaking-status");
+
+
+function stopSpeakingInterface() {
+  speakingIsRecording = false;
+
+  speakingStart.disabled = false;
+  speakingStop.disabled = true;
+
+  speakingMic.classList.remove("recording");
+
+  speakingStart.textContent = "Start speaking";
+}
+
+
+speakingStart.addEventListener("click", () => {
+  const SpeechRecognition =
+    window.SpeechRecognition ||
+    window.webkitSpeechRecognition;
+
+  if (!SpeechRecognition) {
+    speakingStatus.textContent =
+      "Voice recognition is not available in this browser. Try another supported browser or practise by speaking aloud.";
+
+    return;
+  }
+
+  if (speakingIsRecording) return;
+
+  speakingRecognition = new SpeechRecognition();
+
+  speakingRecognition.lang = "en-US";
+  speakingRecognition.interimResults = false;
+  speakingRecognition.continuous = false;
+  speakingRecognition.maxAlternatives = 1;
+
+  speakingRecognition.onstart = () => {
+    speakingIsRecording = true;
+
+    speakingStart.disabled = true;
+    speakingStop.disabled = false;
+
+    speakingStart.textContent = "Recording...";
+    speakingMic.classList.add("recording");
+
+    speakingStatus.textContent =
+      "I'm listening! Speak clearly and naturally. 🎙️";
+  };
+
+  speakingRecognition.onresult = event => {
+    const transcript = event.results[0][0].transcript.trim();
+
+    document.getElementById("speaking-transcript").textContent =
+      transcript;
+
+    const wordCount = transcript
+      ? transcript.split(/\s+/).length
+      : 0;
+
+    speakingSessions++;
+    speakingWords += wordCount;
+
+    if (!speakingTopicsExplored.includes(currentSpeakingTopic)) {
+      speakingTopicsExplored.push(currentSpeakingTopic);
+    }
+
+    localStorage.setItem(
+      "fluentEraSpeakingSessions",
+      String(speakingSessions)
+    );
+
+    localStorage.setItem(
+      "fluentEraSpeakingWords",
+      String(speakingWords)
+    );
+
+    localStorage.setItem(
+      "fluentEraSpeakingTopics",
+      JSON.stringify(speakingTopicsExplored)
+    );
+
+    updateSpeakingStats();
+
+    document.getElementById("speaking-feedback").textContent =
+      "Your answer has been recorded! Great job for practising. ♡";
+
+    speakingStatus.textContent =
+      "Practice completed! Keep going. 🎀";
+  };
+
+  speakingRecognition.onerror = event => {
+    const messages = {
+      "not-allowed": "Please allow microphone access in Safari settings.",
+      "no-speech": "No speech detected. Try speaking a little louder.",
+      "network": "A network problem occurred. Please try again.",
+      "audio-capture": "No microphone was detected."
+    };
+
+    speakingStatus.textContent =
+      messages[event.error] ||
+      "Something went wrong. Please try again.";
+  };
+
+  speakingRecognition.onend = () => {
+    stopSpeakingInterface();
+  };
+
+  try {
+    speakingRecognition.start();
+  } catch (error) {
+    speakingStatus.textContent =
+      "Unable to start the microphone. Please try again.";
+    stopSpeakingInterface();
+  }
+});
+
+
+speakingStop.addEventListener("click", () => {
+  if (speakingRecognition && speakingIsRecording) {
+    speakingRecognition.stop();
+    speakingStatus.textContent = "Finishing your recording...";
+  }
+});
+
+
+// Next speaking question
+
+document.getElementById("speaking-next").addEventListener(
+  "click",
+  () => {
+    if (speakingIsRecording && speakingRecognition) {
+      speakingRecognition.stop();
+    }
+
+    const questions = speakingTopics[currentSpeakingTopic];
+
+    currentSpeakingQuestion =
+      (currentSpeakingQuestion + 1) % questions.length;
+
+    displaySpeakingQuestion();
+    speakingStatus.textContent =
+      "Your next question is ready! ♡";
+  }
+);
+
+
+// AI conversation - waiting for secure AI connection
+
+document.getElementById("ai-chat-send").addEventListener(
+  "click",
+  () => {
+    const input = document.getElementById("ai-chat-input");
+    const status = document.getElementById("ai-chat-status");
+
+    if (!input.value.trim()) {
+      status.textContent = "Write your answer first ♡";
+      return;
+    }
+
+    status.textContent =
+      "Your message is ready, but the AI teacher is not connected yet. We will activate this conversation after setting up the secure AI service.";
+
+  }
+);
+
+
+// Initial display
+
+displaySpeakingQuestion();
+updateSpeakingStats();
+
 
 
 
