@@ -568,5 +568,304 @@ document.getElementById("grammar-next").addEventListener("click", () => {
 
 renderGrammarLessons();
 updateGrammarStats();
+/* ===== FLUENT ERA - LISTENING LOUNGE ===== */
+
+const listeningLessons = [
+  {
+    title: "A Morning Routine",
+    level: "BEGINNER",
+    description: "Discover someone's everyday morning habits.",
+    transcript: "Every morning, I wake up at seven o'clock. I drink a glass of water, take a shower and prepare my breakfast. Then, I get dressed and leave for university. I usually listen to music on my way there.",
+    question: "What does the speaker do after waking up?",
+    options: [
+      "Goes running",
+      "Drinks a glass of water",
+      "Watches television"
+    ],
+    answer: "Drinks a glass of water",
+    reason: "The speaker drinks a glass of water after waking up."
+  },
+  {
+    title: "At the University",
+    level: "BEGINNER",
+    description: "Listen to a student talk about university life.",
+    transcript: "I am a university student. My favourite subject is biology because I love learning about living organisms. I attend lectures, take notes and work with my classmates. Sometimes, we have practical sessions in the laboratory.",
+    question: "What is the student's favourite subject?",
+    options: ["History", "Chemistry", "Biology"],
+    answer: "Biology",
+    reason: "The student says biology is their favourite subject."
+  },
+  {
+    title: "A Weekend Trip",
+    level: "INTERMEDIATE",
+    description: "Follow a short story about a weekend away.",
+    transcript: "Last weekend, I travelled to a small coastal town with my friends. We visited the beach, tried some local food and took many pictures. The weather was beautiful, and we had a wonderful time together.",
+    question: "Where did the friends travel?",
+    options: [
+      "To a mountain village",
+      "To a coastal town",
+      "To the capital city"
+    ],
+    answer: "To a coastal town",
+    reason: "They travelled to a small coastal town."
+  },
+  {
+    title: "Building Confidence",
+    level: "INTERMEDIATE",
+    description: "Learn about confidence and personal growth.",
+    transcript: "Learning a new language can be challenging. Sometimes, we make mistakes or struggle to find the right words. However, making mistakes is part of the learning process. The important thing is to keep practising and never give up.",
+    question: "According to the speaker, what is important?",
+    options: [
+      "Never making mistakes",
+      "Practising and not giving up",
+      "Learning everything quickly"
+    ],
+    answer: "Practising and not giving up",
+    reason: "The speaker encourages regular practice and persistence."
+  },
+  {
+    title: "The Power of Nature",
+    level: "INTERMEDIATE",
+    description: "Explore a short passage about the environment.",
+    transcript: "Nature plays an essential role in our lives. Forests provide habitats for many species, help regulate the climate and contribute to the water cycle. Protecting natural ecosystems is important for both present and future generations.",
+    question: "What do forests provide for many species?",
+    options: [
+      "Habitats",
+      "Buildings",
+      "Technology"
+    ],
+    answer: "Habitats",
+    reason: "Forests provide habitats for many different species."
+  }
+];
+
+let listeningCompleted = JSON.parse(
+  localStorage.getItem("fluentEraListeningCompleted") || "[]"
+);
+
+let listeningCorrect = Number(
+  localStorage.getItem("fluentEraListeningCorrect") || 0
+);
+
+let listeningAttempts = Number(
+  localStorage.getItem("fluentEraListeningAttempts") || 0
+);
+
+let currentListeningLesson = null;
+let listeningAnswered = false;
+
+const listeningContainer =
+  document.getElementById("listening-lessons");
+
+const listeningPlay =
+  document.getElementById("listening-play");
+
+function updateListeningStats() {
+  document.getElementById("listening-total").textContent =
+    listeningLessons.length;
+
+  document.getElementById("listening-completed").textContent =
+    listeningCompleted.length;
+
+  const percentage = listeningAttempts === 0
+    ? 0
+    : Math.round((listeningCorrect / listeningAttempts) * 100);
+
+  document.getElementById("listening-score").textContent =
+    percentage + "%";
+}
+
+function renderListeningLessons() {
+  listeningContainer.innerHTML = "";
+
+  listeningLessons.forEach((lesson, index) => {
+    const card = document.createElement("article");
+    card.className = "grammar-lesson-card";
+
+    const tag = document.createElement("span");
+    tag.className = "lesson-tag";
+    tag.textContent = lesson.level;
+
+    const title = document.createElement("h3");
+    title.textContent = lesson.title;
+
+    const description = document.createElement("p");
+    description.textContent = lesson.description;
+
+    const status = document.createElement("small");
+    status.textContent = listeningCompleted.includes(lesson.title)
+      ? "✓ COMPLETED"
+      : "♡ NOT COMPLETED";
+
+    const button = document.createElement("button");
+    button.className = "secondary-button";
+    button.textContent = "Listen now →";
+
+    button.addEventListener("click", () => {
+      openListeningLesson(index);
+    });
+
+    card.append(tag, title, description, status, button);
+    listeningContainer.appendChild(card);
+  });
+}
+
+function openListeningLesson(index) {
+  currentListeningLesson = index;
+  listeningAnswered = false;
+
+  const lesson = listeningLessons[index];
+
+  document.getElementById("listening-title").textContent =
+    lesson.title;
+
+  document.getElementById("listening-description").textContent =
+    lesson.description;
+
+  document.getElementById("listening-transcript").textContent =
+    lesson.transcript;
+
+  document.getElementById("listening-status").textContent =
+    "Your audio is ready. Press play when you're ready!";
+
+  listeningPlay.disabled = false;
+
+  showListeningQuestion();
+
+  document.getElementById("listening-player").scrollIntoView({
+    behavior: "smooth",
+    block: "start"
+  });
+}
+
+listeningPlay.addEventListener("click", () => {
+  if (currentListeningLesson === null) return;
+
+  if (!("speechSynthesis" in window)) {
+    document.getElementById("listening-status").textContent =
+      "Audio playback is not supported by this browser.";
+    return;
+  }
+
+  window.speechSynthesis.cancel();
+
+  const lesson = listeningLessons[currentListeningLesson];
+  const speech = new SpeechSynthesisUtterance(lesson.transcript);
+
+  speech.lang = "en-US";
+  speech.rate = 0.88;
+  speech.pitch = 1;
+
+  speech.onstart = () => {
+    document.getElementById("listening-status").textContent =
+      "Now playing... 🎧";
+  };
+
+  speech.onend = () => {
+    document.getElementById("listening-status").textContent =
+      "Audio completed! Well done ♡";
+
+    if (!listeningCompleted.includes(lesson.title)) {
+      listeningCompleted.push(lesson.title);
+
+      localStorage.setItem(
+        "fluentEraListeningCompleted",
+        JSON.stringify(listeningCompleted)
+      );
+
+      updateListeningStats();
+      renderListeningLessons();
+    }
+  };
+
+  speech.onerror = () => {
+    document.getElementById("listening-status").textContent =
+      "Unable to play this audio. Please try again.";
+  };
+
+  window.speechSynthesis.speak(speech);
+});
+
+document.getElementById("listening-stop").addEventListener("click", () => {
+  if ("speechSynthesis" in window) {
+    window.speechSynthesis.cancel();
+  }
+
+  document.getElementById("listening-status").textContent =
+    "Audio stopped.";
+});
+
+function showListeningQuestion() {
+  if (currentListeningLesson === null) return;
+
+  listeningAnswered = false;
+
+  const lesson = listeningLessons[currentListeningLesson];
+
+  document.getElementById("listening-question").textContent =
+    lesson.question;
+
+  document.getElementById("listening-feedback").textContent = "";
+
+  const optionsContainer =
+    document.getElementById("listening-options");
+
+  optionsContainer.innerHTML = "";
+
+  lesson.options.forEach(option => {
+    const button = document.createElement("button");
+    button.className = "quiz-option";
+    button.textContent = option;
+
+    button.addEventListener("click", () => {
+      if (listeningAnswered) return;
+
+      listeningAnswered = true;
+      listeningAttempts++;
+
+      const feedback =
+        document.getElementById("listening-feedback");
+
+      if (option === lesson.answer) {
+        listeningCorrect++;
+        feedback.textContent =
+          "Correct! " + lesson.reason + " 🎀";
+        button.textContent = "✓ " + option;
+      } else {
+        feedback.textContent =
+          "Not quite! The correct answer is " +
+          lesson.answer + ". " + lesson.reason;
+      }
+
+      localStorage.setItem(
+        "fluentEraListeningCorrect",
+        String(listeningCorrect)
+      );
+
+      localStorage.setItem(
+        "fluentEraListeningAttempts",
+        String(listeningAttempts)
+      );
+
+      updateListeningStats();
+    });
+
+    optionsContainer.appendChild(button);
+  });
+}
+
+document.getElementById("listening-next").addEventListener("click", () => {
+  if (currentListeningLesson === null) {
+    document.getElementById("listening-feedback").textContent =
+      "Choose an audio lesson first ♡";
+    return;
+  }
+
+  showListeningQuestion();
+});
+
+renderListeningLessons();
+updateListeningStats();
+
 
 
